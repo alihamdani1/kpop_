@@ -42,19 +42,6 @@ jobs:
           DISCORD_WEBHOOK_SOCIAL: ${{ secrets.DISCORD_WEBHOOK_SOCIAL }}
         run: python -m kpop_bot run
 
-      - name: Résoudre le picker de threads Twitter (T15)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
-          DISCORD_THREAD_CHANNEL_ID: ${{ secrets.DISCORD_THREAD_CHANNEL_ID }}
-          DISCORD_WEBHOOK_THREAD: ${{ secrets.DISCORD_WEBHOOK_THREAD }}
-          # Requis par Settings mais inutilisés par thread-resolve — évite un échec de
-          # chargement de la config si ces secrets ne sont pas (encore) définis.
-          DISCORD_WEBHOOK_ROUTE_A: ${{ secrets.DISCORD_WEBHOOK_ROUTE_A }}
-          DISCORD_WEBHOOK_ROUTE_B: ${{ secrets.DISCORD_WEBHOOK_ROUTE_B }}
-        run: python -m kpop_bot thread-resolve
-
       - name: Committer la base si modifiée
         run: |
           git config user.name "github-actions[bot]"

@@ -53,8 +53,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           # Requis par Settings mais inutilisés par social-visuals — évite un échec de
-          # chargement de la config si ces secrets ne sont pas (encore) définis, même remarque
-          # que pour thread-resolve dans pipeline.yml.
+          # chargement de la config si ces secrets ne sont pas (encore) définis.
           DISCORD_WEBHOOK_ROUTE_A: ${{ secrets.DISCORD_WEBHOOK_ROUTE_A }}
           DISCORD_WEBHOOK_ROUTE_B: ${{ secrets.DISCORD_WEBHOOK_ROUTE_B }}
           DISCORD_WEBHOOK_SOCIAL: ${{ secrets.DISCORD_WEBHOOK_SOCIAL }}
